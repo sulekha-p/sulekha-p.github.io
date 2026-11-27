@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Sulekha P - B.Tech Computer Science and Engineering student at REVA University, Bengaluru.">
+
+    <meta name="theme-color" content="#fffdf7">
+
+    <title>Sulekha P | Personal Portfolio</title>
+
+    <style>
+        :root {
+            --ivory: #fffdf7;
+            --lavender: #e9e2f7;
+            --pink: #f8e1e8;
+            --sage: #e1eddf;
+            --butter: #fbf0c9;
+            --purple: #8875ad;
+            --dark: #393544;
+            --muted: #777180;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(78, 64, 96, 0.08);
+            --radius: 22px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--ivory);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(90%, 1100px);
+            margin: auto;
+        }
+
+        /* ACCESSIBILITY */
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--purple);
+            outline-offset: 5px;
+            border-radius: 8px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 15px;
+            z-index: 200;
+            background: var(--dark);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+        }
+
+        .skip-link:focus {
+            top: 15px;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 253, 247, 0.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            font-weight: bold;
+            color: var(--dark);
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--purple);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--purple);
+        }
+
+        .menu-btn {
+            display: none;
+            border: none;
+            background: var(--lavender);
+            color: var(--dark);
+            padding: 9px 13px;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* HOME */
+
+        #home {
+            padding: 90px 0;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--lavender);
+            color: #76648f;
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(45px, 6vw, 75px);
+            line-height: 1.15;
+            margin: 25px 0 15px;
+            font-weight: 500;
+        }
+
+        .hero h1 span {
+            color: var(--purple);
+            font-style: italic;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 550px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 23px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--dark);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid #ddd5e8;
+            color: var(--dark);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-art {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 330px;
+        }
+
+        .circle {
+            width: 290px;
+            height: 290px;
+            background: var(--pink);
+            border-radius: 45% 55% 60% 40%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .circle-inner {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: var(--lavender);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .circle-inner h2 {
+            font-family: Georgia, serif;
+            font-size: 75px;
+            color: #76648f;
+        }
+
+        .circle-inner p {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .floating {
+            position: absolute;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+
+        .floating-one {
+            background: var(--butter);
+            top: 25px;
+            right: 0;
+        }
+
+        .floating-two {
+            background: var(--sage);
+            bottom: 30px;
+            left: 0;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            margin-bottom: 35px;
+        }
+
+        .section-title small {
+            color: var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .section-title h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(32px, 4vw, 43px);
+            font-weight: 500;
+            margin: 8px 0;
+        }
+
+        .section-title p {
+            color: var(--muted);
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .about-card {
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .about-card:first-child {
+            background: var(--lavender);
+        }
+
+        .about-card:last-child {
+            background: white;
+        }
+
+        .about-card h3 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            color: #625d6b;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee9ef;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail span {
+            color: var(--muted);
+        }
+
+        .detail strong {
+            text-align: right;
+        }
+
+        /* PROJECTS */
+
+        #projects {
+            background: #fcf9ff;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 24px;
+            border: 1px solid #eee8f3;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 340px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+        }
+
+        .project-card:nth-child(1)::before {
+            background: #b8a6d9;
+        }
+
+        .project-card:nth-child(2)::before {
+            background: #e9b8c8;
+        }
+
+        .project-card:nth-child(3)::before {
+            background: #a9c5a5;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(78, 64, 96, 0.13);
+        }
+
+        .project-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            margin-bottom: 23px;
+        }
+
+        .icon-lavender {
+            background: var(--lavender);
+        }
+
+        .icon-pink {
+            background: var(--pink);
+        }
+
+        .icon-sage {
+            background: var(--sage);
+        }
+
+        .project-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--purple);
+            margin-bottom: 9px;
+        }
+
+        .project-card h3 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            line-height: 1.3;
+            margin-bottom: 13px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .project-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: var(--dark);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 650;
+            transition: 0.3s;
+            margin-top: auto;
+            width: fit-content;
+        }
+
+        .project-btn:hover {
+            background: var(--purple);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* SKILLS */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            padding: 27px;
+            border-radius: var(--radius);
+        }
+
+        .skill-card:nth-child(1) {
+            background: var(--sage);
+        }
+
+        .skill-card:nth-child(2) {
+            background: var(--butter);
+        }
+
+        .skill-card:nth-child(3) {
+            background: var(--pink);
+        }
+
+        .skill-card h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill-tags span {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #575260;
+        }
+
+        /* CAREER GOALS */
+
+        #goals {
+            background: #f8f6fb;
+        }
+
+        .goal-box {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .goal-quote {
+            background: var(--butter);
+            padding: 25px;
+            border-radius: 18px;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-style: italic;
+            color: #685d43;
+        }
+
+        .goal-list {
+            padding-left: 22px;
+            color: var(--muted);
+        }
+
+        .goal-list li {
+            margin: 12px 0;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            background: var(--lavender);
+            padding: 45px;
+            border-radius: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .contact-box h2 {
+            font-family: Georgia, serif;
+            font-size: 40px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .contact-box p {
+            color: #625d6b;
+            max-width: 500px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+        }
+
+        footer a {
+            color: var(--purple);
+            font-weight: bold;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 950px) {
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                gap: 25px;
+            }
+
+            .project-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            .container {
+                width: 90%;
+            }
+
+            nav {
+                min-height: 70px;
+                flex-wrap: wrap;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding: 15px 0 20px;
+                align-items: flex-start;
+                gap: 14px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+                display: block;
+                padding: 3px 0;
+            }
+
+            #home {
+                padding: 55px 0;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .hero-content {
+                order: 2;
+            }
+
+            .hero-art {
+                order: 1;
+                min-height: 270px;
+            }
+
+            .circle {
+                width: 235px;
+                height: 235px;
+            }
+
+            .circle-inner {
+                width: 180px;
+                height: 180px;
+            }
+
+            .circle-inner h2 {
+                font-size: 60px;
+            }
+
+            .hero h1 {
+                font-size: clamp(42px, 12vw, 55px);
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .floating-one {
+                right: 0;
+            }
+
+            .floating-two {
+                left: 0;
+            }
+
+            .about-grid,
+            .project-grid,
+            .skills-grid,
+            .goal-box {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card {
+                min-height: auto;
+            }
+
+            .project-btn {
+                margin-top: 5px;
+            }
+
+            section {
+                padding: 55px 0;
+            }
+
+            .section-title h2 {
+                font-size: 35px;
+            }
+
+            .about-card {
+                padding: 24px;
+            }
+
+            .goal-box {
+                padding: 24px;
+            }
+
+            .contact-box {
+                padding: 28px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .contact-box h2 {
+                font-size: 32px;
+            }
+
+            .contact-box .buttons {
+                width: 100%;
+            }
+
+            .contact-box .btn {
+                width: 100%;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 380px) {
+
+            .container {
+                width: 92%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .circle {
+                width: 205px;
+                height: 205px;
+            }
+
+            .circle-inner {
+                width: 160px;
+                height: 160px;
+            }
+
+            .circle-inner h2 {
+                font-size: 52px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .buttons .btn {
+                width: 100%;
+            }
+
+            .detail {
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .detail strong {
+                text-align: left;
+            }
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav class="container" aria-label="Main navigation">
+
+            <a href="#home" class="logo" aria-label="Sulekha home">
+                sulekha<span>.</span>
+            </a>
+
+            <button
+                class="menu-btn"
+                id="menuBtn"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navLinks">
+
+                <span aria-hidden="true">☰</span>
+
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#home">Home</a></li>
+
+                <li><a href="#about">About</a></li>
+
+                <li><a href="#projects">Projects</a></li>
+
+                <li><a href="#skills">Skills</a></li>
+
+                <li><a href="#goals">Career Goals</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <!-- HOME -->
+
+        <section id="home">
+
+            <div class="container hero">
+
+                <div class="hero-content">
+
+                    <span class="badge">
+                        Computer Science & Engineering Student
+                    </span>
+
+                    <h1>
+                        Hello, I'm<br>
+                        <span>Sulekha P.</span>
+                    </h1>
+
+                    <p>
+                        Welcome to my personal portfolio! I am a
+                        third-semester B.Tech Computer Science and
+                        Engineering student at REVA University,
+                        Bengaluru. I am passionate about learning
+                        programming, exploring technology, and
+                        developing my technical skills through
+                        hands-on academic activities.
+                    </p>
+
+                    <div class="buttons">
+
+                        <a href="#projects" class="btn btn-primary">
+                            Explore My Work ↗
+                        </a>
+
+                        <a
+                            href="https://github.com/sulekha-p"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-secondary">
+
+                            GitHub Profile ↗
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-art" aria-hidden="true">
+
+                    <div class="circle">
+
+                        <div class="circle-inner">
+
+                            <h2>SP</h2>
+
+                            <p>Learn · Build · Grow</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating floating-one">
+                        ✦ Curious Mind
+                    </div>
+
+                    <div class="floating floating-two">
+                        ⌘ CSE · Semester 3
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+
+        <section id="about">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <small>Get to know me</small>
+
+                    <h2>About Me</h2>
+
+                    <p>
+                        A little introduction about who I am and what I do.
+                    </p>
+
+                </div>
+
+                <div class="about-grid">
+
+                    <article class="about-card">
+
+                        <h3>Hello, nice to meet you!</h3>
+
+                        <p>
+                            I am Sulekha P, a Computer Science and
+                            Engineering student at REVA University,
+                            Bengaluru.
+
+                            I am developing my technical knowledge
+                            through programming practice,
+                            problem-solving activities, version control,
+                            and collaborative coding.
+
+                            I enjoy learning new concepts,
+                            experimenting with code, and improving
+                            my understanding of software development
+                            step by step.
+                        </p>
+
+                    </article>
+
+                    <article class="about-card">
+
+                        <h3>Education</h3>
+
+                        <div class="detail">
+                            <span>Name</span>
+                            <strong>Sulekha P</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Degree</span>
+                            <strong>B.Tech</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Branch</span>
+                            <strong>Computer Science & Engineering</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Semester</span>
+                            <strong>3rd Semester</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>University</span>
+                            <strong>REVA University</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Location</span>
+                            <strong>Bengaluru, India</strong>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECTS -->
+
+        <section id="projects">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <small>My learning journey</small>
+
+                    <h2>My Projects & Activities</h2>
+
+                    <p>
+                        Explore my programming practice, GitHub
+                        activities, collaboration, and problem-solving
+                        repositories.
+                    </p>
+
+                </div>
+
+                <div class="project-grid">
+
+                    <!-- HACKERRANK -->
+
+                    <article class="project-card">
+
+                        <div class="project-icon icon-lavender"
+                             aria-hidden="true">
+
+                            &lt;/&gt;
+
+                        </div>
+
+                        <div class="project-label">
+                            Programming Practice
+                        </div>
+
+                        <h3>HackerRank Practice</h3>
+
+                        <p>
+                            A GitHub repository dedicated to maintaining
+                            programming practice and documenting
+                            academic learning activities.
+                        </p>
+
+                        <a
+                            href="https://github.com/sulekha-p/HackerRank-3rdSem-Portfolio"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-btn"
+                            aria-label="View HackerRank Practice repository">
+
+                            View Repository <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </article>
+
+                    <!-- GITHUB ACTIVITIES -->
+
+                    <article class="project-card">
+
+                        <div class="project-icon icon-pink"
+                             aria-hidden="true">
+
+                            ⑂
+
+                        </div>
+
+                        <div class="project-label">
+                            Version Control & Collaboration
+                        </div>
+
+                        <h3>GitHub Activities & Collaboration</h3>
+
+                        <p>
+                            Academic activities involving C/C++
+                            development setup, Hello World, Git and
+                            GitHub version control, and collaborative
+                            programming using GitHub and Live Share.
+                        </p>
+
+                        <a
+                            href="https://github.com/sulekha-p/portfolio-building"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-btn"
+                            aria-label="View GitHub Activities and Collaboration repository">
+
+                            View Repository <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </article>
+
+                    <!-- LEETCODE -->
+
+                    <article class="project-card">
+
+                        <div class="project-icon icon-sage"
+                             aria-hidden="true">
+
+                            ✧
+
+                        </div>
+
+                        <div class="project-label">
+                            Problem Solving
+                        </div>
+
+                        <h3>LeetCode Solutions</h3>
+
+                        <p>
+                            A dedicated GitHub repository for organising
+                            programming solutions and maintaining
+                            problem-solving practice.
+                        </p>
+
+                        <a
+                            href="https://github.com/sulekha-p/leetcode-solutions"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-btn"
+                            aria-label="View LeetCode Solutions repository">
+
+                            View Repository <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SKILLS -->
+
+        <section id="skills">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <small>My technical toolkit</small>
+
+                    <h2>Technical Skills</h2>
+
+                    <p>
+                        Programming languages, development tools,
+                        and concepts explored through my academic activities.
+                    </p>
+
+                </div>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+
+                        <h3>Programming Languages</h3>
+
+                        <div class="skill-tags">
+                            <span>C</span>
+                            <span>HTML</span>
+                            <span>Python</span>
+                            <span>Java</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+
+                    </article>
+
+                    <article class="skill-card">
+
+                        <h3>Developer Tools</h3>
+
+                        <div class="skill-tags">
+                            <span>Visual Studio Code</span>
+                            <span>Git</span>
+                            <span>GitHub</span>
+                            <span>Live Share</span>
+                        </div>
+
+                    </article>
+
+                    <article class="skill-card">
+
+                        <h3>Technical Areas</h3>
+
+                        <div class="skill-tags">
+                            <span>Problem Solving</span>
+                            <span>Version Control</span>
+                            <span>Pair Programming</span>
+                            <span>Programming Fundamentals</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CAREER GOALS -->
+
+        <section id="goals">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <small>My future vision</small>
+
+                    <h2>Career Goals</h2>
+
+                    <p>
+                        My focus is on continuous learning and developing
+                        a strong foundation in computer science.
+                    </p>
+
+                </div>
+
+                <div class="goal-box">
+
+                    <div class="goal-quote">
+
+                        "Keep learning, keep building, and make every
+                        line of code count."
+
+                    </div>
+
+                    <div>
+
+                        <ul class="goal-list">
+
+                            <li>
+                                Strengthen my programming fundamentals
+                                and problem-solving abilities.
+                            </li>
+
+                            <li>
+                                Develop practical projects using
+                                the concepts I learn.
+                            </li>
+
+                            <li>
+                                Explore software development and
+                                emerging technologies.
+                            </li>
+
+                            <li>
+                                Improve my technical knowledge through
+                                consistent coding practice.
+                            </li>
+
+                            <li>
+                                Learn from and contribute to
+                                open-source communities.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section id="contact">
+
+            <div class="container">
+
+                <div class="contact-box">
+
+                    <div>
+
+                        <div class="section-title">
+
+                            <small>Let's connect</small>
+
+                            <h2>Contact Me</h2>
+
+                        </div>
+
+                        <p>
+                            Thank you for visiting my portfolio!
+                            Feel free to explore my GitHub profile
+                            and repositories to see my academic
+                            activities and programming practice.
+                        </p>
+
+                    </div>
+
+                    <div class="buttons">
+
+                        <a
+                            href="https://github.com/sulekha-p"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-primary">
+
+                            Visit My GitHub ↗
+
+                        </a>
+
+                        <a
+                            href="https://github.com/sulekha-p/portfolio-building"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-secondary">
+
+                            Portfolio Repository ↗
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-content">
+
+            <p>
+                © <span id="year"></span> Sulekha P.
+                All rights reserved.
+            </p>
+
+            <a href="#home">Back to Top ↑</a>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Mobile navigation
+
+        const menuBtn = document.getElementById("menuBtn");
+
+        const navLinks = document.getElementById("navLinks");
+
+        function closeMenu() {
+
+            navLinks.classList.remove("active");
+
+            menuBtn.setAttribute("aria-expanded", "false");
+
+            menuBtn.setAttribute("aria-label", "Open navigation menu");
+
+            menuBtn.innerHTML = '<span aria-hidden="true">☰</span>';
+
+        }
+
+        menuBtn.addEventListener("click", function () {
+
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuBtn.setAttribute("aria-expanded", String(isOpen));
+
+            menuBtn.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+            menuBtn.innerHTML = isOpen
+                ? '<span aria-hidden="true">✕</span>'
+                : '<span aria-hidden="true">☰</span>';
+
+        });
+
+        // Close mobile navigation after selecting a section
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+            link.addEventListener("click", closeMenu);
+
+        });
+
+        // Close navigation when clicking outside it
+
+        document.addEventListener("click", function (event) {
+
+            if (
+                !navLinks.contains(event.target) &&
+                !menuBtn.contains(event.target)
+            ) {
+
+                closeMenu();
+
+            }
+
+        });
+
+        // Close navigation using Escape key
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                closeMenu();
+
+                menuBtn.focus();
+
+            }
+
+        });
+
+        // Automatically close mobile menu when switching to desktop
+
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth > 650) {
+
+                closeMenu();
+
+            }
+
+        });
+
+        // Automatically update copyright year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
